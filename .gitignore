@@ -1,0 +1,16 @@
+# Raw dataset
+online_retail_II.xlsx
+
+# Cleaned dataset (derived, large)
+online_retail_cleaned.csv
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
