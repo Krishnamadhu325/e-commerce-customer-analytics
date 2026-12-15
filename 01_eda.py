@@ -1,5 +1,10 @@
+"""Raw-data exploration of Online Retail II (before cleaning).
+Prints diagnostics only; the cleaning rules live in 02_data_cleaning.ipynb.
+"""
+from pathlib import Path
+
 import pandas as pd
-path = r"D:\Projects\e-commerce-customer-analytics\online_retail_II.xlsx"
+path = Path(__file__).resolve().parent / "data" / "online_retail_II.xlsx"
 df_2009 = pd.read_excel(path, sheet_name="Year 2009-2010")
 df_2010 = pd.read_excel(path, sheet_name="Year 2010-2011")
 
@@ -22,7 +27,7 @@ print("Duplicate rows (Invoice, StockCode):", df_2009.duplicated(subset=["Invoic
 neg_qty_not_cancelled = df_2009[(df_2009["Quantity"] < 0) & (~df_2009["Invoice"].astype(str).str.startswith("C"))]
 print("Negative quantities not flagged as cancellations(len):", len(neg_qty_not_cancelled))
 print("Negative quantities not flagged as cancellations:", neg_qty_not_cancelled.head(20))
-print("Zero or negative price:", (df_2009["Price"] <= 0).sum(), ", Length:", len(neg_qty_not_cancelled))
+print("Zero or negative price:", (df_2009["Price"] <= 0).sum())
 
 print("Invoice Date range:", df_2009["InvoiceDate"].min(), df_2009["InvoiceDate"].max())
 print("Invoice Date dtype:", df_2009["InvoiceDate"].dtype)
@@ -34,7 +39,7 @@ print("Zero or negative price invoices:", df_2009[df_2009["Price"] <= 0].head(20
 print("Negative price invoices:", (df_2009["Price"] < 0).sum())
 print(df_2009[df_2009["Price"] < 0])
 
-print("What are ALL the distinct first-characters of Invoice? (you've only checked for 'C' so far):")
+print("Distinct first characters of Invoice:")
 print(df_2009["Invoice"].astype(str).str[0].value_counts())
 
 # Zero-price rows split by whether quantity is positive or negative
@@ -67,7 +72,7 @@ print("Duplicate rows (Invoice, StockCode):", df_2010.duplicated(subset=["Invoic
 neg_qty_not_cancelled = df_2010[(df_2010["Quantity"] < 0) & (~df_2010["Invoice"].astype(str).str.startswith("C"))]
 print("Negative quantities not flagged as cancellations(len):", len(neg_qty_not_cancelled))
 print("Negative quantities not flagged as cancellations:", neg_qty_not_cancelled.head(20))
-print("Zero or negative price:", (df_2010["Price"] <= 0).sum(), ", Length:", len(neg_qty_not_cancelled))
+print("Zero or negative price:", (df_2010["Price"] <= 0).sum())
 
 print("Invoice Date range:", df_2010["InvoiceDate"].min(), df_2010["InvoiceDate"].max())
 print("Invoice Date dtype:", df_2010["InvoiceDate"].dtype)
@@ -79,7 +84,7 @@ print("Zero or negative price invoices:", df_2010[df_2010["Price"] <= 0].head(20
 print("Negative price invoices:", (df_2010["Price"] < 0).sum())
 print(df_2010[df_2010["Price"] < 0])
 
-print("What are ALL the distinct first-characters of Invoice? (you've only checked for 'C' so far):")
+print("Distinct first characters of Invoice:")
 print(df_2010["Invoice"].astype(str).str[0].value_counts())
 
 # Zero-price rows split by whether quantity is positive or negative
