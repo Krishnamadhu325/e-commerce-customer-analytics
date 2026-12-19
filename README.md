@@ -1,6 +1,6 @@
 # E-Commerce Customer Analytics & Retention Insights
 
-Analysis of the UCI Online Retail II dataset: raw transaction data cleaned in Python (pandas), analysed with SQL (originally in BigQuery; corrected figures recomputed locally in DuckDB), compared statistically, and extended with a small machine-learning churn-risk model (scikit-learn). A Tableau Public dashboard was built on an earlier version of the data and is being rebuilt.
+Analysis of the UCI Online Retail II dataset: raw transaction data cleaned in Python (pandas), analysed with SQL (originally in BigQuery; corrected figures recomputed locally in DuckDB), compared statistically, and extended with a small machine-learning churn-risk model (scikit-learn). The results are summarised in a [Tableau Public dashboard](https://public.tableau.com/app/profile/krishna.k.m5047/viz/E-CommerceCustomerAnalyticsDashboardUCIOnlineRetailII/CustomerAnalyticsDashboard), built on the corrected data.
 
 This is a portfolio project on public data. Everything below is an observation from this dataset; none of it has been tested with or validated by a business.
 
@@ -18,7 +18,7 @@ Transaction history of a UK-based online retailer (1 Dec 2009 - 9 Dec 2011). Whi
 - **SQL** - cohort retention, customer revenue and quartiles, churn labels, region assignment. The original queries ran in BigQuery (`PARTITION BY`, `RANK()`, `NTILE()`, `ROW_NUMBER()`, `NOT EXISTS`, `DATE_DIFF`). After the cleaning corrections described below, the tables that changed were regenerated locally in DuckDB and the unchanged ones were checked to be identical (see `sql/README.md`). Corrected figures are not BigQuery results.
 - **Python / SciPy** - Welch's t-test, Mann-Whitney U test and Welch's test on log revenue for the UK vs non-UK comparison
 - **scikit-learn** - logistic regression and random forest churn-risk models (`ml/`)
-- **Tableau Public** - dashboard (being rebuilt)
+- **Tableau Public** - dashboard on the corrected data: KPI tiles, monthly revenue trend, revenue-quartile Pareto chart, cohort retention heatmap, top-10 countries chart
 
 ## Methodology
 
@@ -93,7 +93,22 @@ All figures below are observations in this dataset after the corrections above.
 
 ## Dashboard
 
-The Tableau Public dashboard was built on the data before the corrections above and the workbook is no longer available, so its screenshots were removed from this README. It is being rebuilt on the corrected data; screenshots will be added when it is finished.
+[Interactive version on Tableau Public](https://public.tableau.com/app/profile/krishna.k.m5047/viz/E-CommerceCustomerAnalyticsDashboardUCIOnlineRetailII/CustomerAnalyticsDashboard). The dashboard was rebuilt on the corrected data (cleaned file with the eight rules above, plus the exported tables in `sql/`). The cleaned file is git-ignored, so the workbook cannot be rebuilt from this repository alone.
+
+![Dashboard top: KPI tiles, notes, monthly revenue, revenue quartiles](images/dashboard_top.png)
+
+![Dashboard bottom: cohort retention heatmap and top 10 countries](images/dashboard_bottom.png)
+
+**Two revenue bases are used, and each chart says which.**
+- *Gross revenue including guest checkouts* (non-cancelled product rows, returns not netted): the revenue tile (£19,643,862, of which £2,575,279 has no Customer ID), the monthly trend and the countries chart.
+- *Identified customers only* (£17,068,583): the revenue-quartile chart.
+
+**What each part shows (observations in this dataset):**
+- **Tiles:** 39,519 orders (distinct invoices with at least one product line, cancelled invoices excluded); 3,494 active customers (at least one non-cancelled order on or after 2011-06-09); churn 41.2% (2,446 of 5,940 customers, including 911 whose first purchase came after that date). The 47.8% in Key Findings uses a different base, the 4,941 customers who had bought before the cutoff.
+- **Monthly revenue:** the two highest months are Nov 2010 (£1,429,701) and Nov 2011 (£1,452,116). Dec 2011 is a partial month (data to 9 Dec). No cause was tested.
+- **Revenue quartiles:** quartile 1 (1,464 of 5,853 customers) accounts for £13,915,673, or 81.5% of identified-customer revenue; the dashed line marks an 80% reference line.
+- **Cohort retention heatmap:** 25 monthly cohorts (Dec 2009 to Dec 2011). Colours are capped at 50%, because month 0 is 100% by definition. The Dec 2009 cohort (951 customers) is left-censored and the Dec 2011 cohort is partial.
+- **Top 10 countries:** the UK accounts for £16,801,019, or 85.5% of gross revenue; the next country, EIRE, accounts for £623,414.
 
 ## Limitations & Caveats
 
@@ -120,6 +135,9 @@ The Tableau Public dashboard was built on the data before the corrections above 
 │   ├── 03_shifted_cutoff.py   # same steps at cutoff 2011-03-09 (stability check)
 │   ├── customer_features.csv
 │   └── customer_features_shift.csv
+├── images/
+│   ├── dashboard_top.png      # Tableau Public dashboard: KPIs, monthly revenue, revenue quartiles
+│   └── dashboard_bottom.png   # Tableau Public dashboard: cohort retention heatmap, top 10 countries
 ├── data/                      # git-ignored: raw xlsx, cleaned csv, local exports
 └── README.md
 ```
